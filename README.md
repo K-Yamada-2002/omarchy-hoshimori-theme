@@ -2,7 +2,7 @@
 
 A dark Omarchy theme set in a shrine on the edge of a city. Vermilion and crimson pick out the gate, the lanterns and the focused window.
 
-[![Install Theme](media/install.svg)](#install-theme) [![Enable Dynamic Wallpaper](media/enable.svg)](#enable-dynamic-wallpaper) [![Watch Timelapse](media/watch.svg)](https://github.com/K-Yamada-2002/omarchy-hoshimori-theme/releases/latest/download/hoshimori-24h.mp4)
+[![Install Theme](media/install.svg)](#install-theme) [![Enable Dynamic Wallpaper](media/enable.svg)](#enable-dynamic-wallpaper)
 
 [日本語](README.ja.md) · [Four desktop views](previews/courtyard/desktop/all.jpg)
 

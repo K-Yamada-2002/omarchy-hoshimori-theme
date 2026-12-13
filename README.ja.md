@@ -1,6 +1,6 @@
 # Hoshimori ― 星守
 
-[![Install Theme](media/install.svg)](#テーマを導入する) [![Enable Dynamic Wallpaper](media/enable.svg)](#動的壁紙を追加する) [![Watch Timelapse](media/watch.svg)](https://github.com/K-Yamada-2002/omarchy-hoshimori-theme/releases/latest/download/hoshimori-24h.mp4)
+[![Install Theme](media/install.svg)](#テーマを導入する) [![Enable Dynamic Wallpaper](media/enable.svg)](#動的壁紙を追加する)
 
 [English](README.md)
 
