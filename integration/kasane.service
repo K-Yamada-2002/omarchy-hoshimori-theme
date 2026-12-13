@@ -1,0 +1,12 @@
+[Unit]
+Description=Kasane · Update the local sky on the Omarchy desktop
+PartOf=graphical-session.target
+Requires=kasane-layer.service
+After=kasane-layer.service
+
+[Service]
+Type=oneshot
+Environment=OMARCHY_PATH=/usr/share/omarchy
+ExecStart=/usr/bin/python3 -B %h/.local/share/kasane/sky/kasane.py update
+Nice=10
+TimeoutStartSec=25

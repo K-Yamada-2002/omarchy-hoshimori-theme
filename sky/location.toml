@@ -1,0 +1,25 @@
+# Hoshimori · Kasane
+# Changes take effect at the next refresh (usually within two minutes).
+# To refresh now, run `systemctl --user start kasane.service`.
+
+# Example location — Tokyo, Japan. Replace both values with decimal degrees.
+# Latitude ranges from -90 to 90. Use negative values south of the equator.
+# Longitude ranges from -180 to 180. Use negative values west of Greenwich.
+latitude = 35.6544
+longitude = 139.7447
+
+# Choose "courtyard" for the shrine or "lake" for the lakeside view.
+scene = "courtyard"
+
+# Courtyard weather
+# "seasonal" uses offline seasonal effects.
+# For fixed weather, choose "clear", "cloud", "fog", "rain" or "snow".
+# "auto" sends coordinates rounded to two decimal places to Open-Meteo.
+# The service also sees your IP address. Only "auto" uses the network.
+weather = "seasonal"
+
+# Let CPU load, battery, connectivity and idle state affect courtyard lighting.
+system_effects = true
+
+# Show the time and date in the lower-right corner of each desktop.
+clock = true

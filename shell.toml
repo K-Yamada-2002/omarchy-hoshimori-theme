@@ -1,0 +1,42 @@
+# Hoshimori · 星守宮
+[bar]
+background = "#0c0f17"
+text = "#e6c7c2"
+active = "#ff657c"
+
+[hyprland]
+active-border = "rgba(d95639ee) rgba(b32649ee) 55deg"
+active-border-foreground = "rgba(d95639ee) rgba(b32649ee) 55deg"
+
+[controls]
+focus-border = "#f17a60"
+focus-border-alpha = 0.85
+selected-color = "#ffad98"
+selected-fill-alpha = 0.13
+
+[menu]
+border = "hyprland.active-border"
+selected-background = "#70263e"
+selected-background-alpha = 0.8
+selected-text = "#fff1e6"
+selected-border = "#ed5c76"
+selected-border-alpha = 0.55
+
+[launcher]
+border = "hyprland.active-border"
+selected-background = "#70263e"
+selected-background-alpha = 0.8
+selected-text = "#fff1e6"
+selected-border = "#ed5c76"
+selected-border-alpha = 0.55
+
+[popups]
+border = "hyprland.active-border"
+
+[notifications]
+border = "hyprland.active-border"
+countdown = "#ed5c76"
+
+[lock]
+border = "#70263e"
+border-active = "#f17a60"

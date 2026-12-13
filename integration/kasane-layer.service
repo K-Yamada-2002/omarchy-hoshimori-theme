@@ -1,0 +1,8 @@
+[Unit]
+Description=Kasane · Desktop clock and wallpaper fades
+PartOf=kasane.timer graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/qs -p %h/.local/share/kasane/sky/Layer.qml
+Restart=on-failure
+RestartSec=3

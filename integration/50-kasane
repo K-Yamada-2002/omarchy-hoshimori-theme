@@ -1,0 +1,8 @@
+#!/bin/bash
+# The same hook runs after login and after any theme switch. Check the
+# committed selection as a previous theme's hook can arrive late.
+if [[ $(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null) == hoshimori ]]; then
+  systemctl --user restart kasane.timer
+else
+  systemctl --user stop kasane.timer kasane-layer.service
+fi

@@ -1,0 +1,9 @@
+[Unit]
+Wants=kasane-layer.service
+Description=Kasane · Recalculate the sky every two minutes
+PartOf=graphical-session.target
+
+[Timer]
+OnActiveSec=1s
+OnCalendar=*-*-* *:00/2:00
+AccuracySec=1s
