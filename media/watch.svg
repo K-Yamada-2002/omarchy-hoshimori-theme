@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="185" height="40" viewBox="0 0 185 40">
+  <title>Watch Timelapse</title>
+  <rect x=".5" y=".5" width="184" height="39" rx="7" fill="#10131c" stroke="#703044"/>
+  <path d="M18 11v18l15-9Z" fill="none" stroke="#ff987c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="44" y="25" fill="#fff1e6" font-family="Arial, sans-serif" font-weight="600" font-size="14">Watch Timelapse</text>
+</svg>

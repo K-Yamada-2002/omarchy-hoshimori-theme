@@ -2,31 +2,36 @@
 
 A dark Omarchy theme set in a shrine on the edge of a city. Vermilion and crimson pick out the gate, the lanterns and the focused window.
 
-[日本語](README.ja.md) · [24 seconds in Tokyo](media/hoshimori-24h.mp4) · [Four desktop views](previews/courtyard/desktop/all.jpg)
+[![Install Theme](media/install.svg)](#install-theme) [![Enable Dynamic Wallpaper](media/enable.svg)](#enable-dynamic-wallpaper) [![Watch Timelapse](media/watch.svg)](https://github.com/K-Yamada-2002/omarchy-hoshimori-theme/releases/latest/download/hoshimori-24h.mp4)
+
+[日本語](README.ja.md) · [Four desktop views](previews/courtyard/desktop/all.jpg)
 
 ![Hoshimori in Tokyo on 24 December 2026, one hour per second](media/day.webp)
 
 Watch the moon slip behind the gate. **Kasane**, the optional wallpaper engine, calculates the Sun, Moon, lunar phase and stars for your coordinates. The android shrine maiden and a black cat follow their own daily routines. In winter, look for the lamp at dusk.
 
-## Install
+## Install Theme
 
-Download the source archive, extract it and open a terminal in its top level. Run these commands as your desktop user in Omarchy. Choose one installation path.
-
-**Static** · Four 1920×1080 wallpapers and the theme. No scheduled tasks.
-
-```bash
-bash install.sh --static
-omarchy theme set Hoshimori
-```
-
-**Dynamic** · Theme plus Kasane. Requires system Python 3.12+, Pillow 10.4+, Quickshell (`qs`), systemd user services and Omarchy hooks. Tested on Omarchy 4.6.1.
+[Download Hoshimori with Kasane](https://github.com/K-Yamada-2002/omarchy-hoshimori-theme/releases/latest/download/omarchy-hoshimori-theme.tar.gz), extract the archive and open a terminal in the extracted folder. Run as your desktop user in Omarchy. If you have Hoshimori already, [add the engine alone](#enable-dynamic-wallpaper).
 
 ```bash
 bash install.sh
 omarchy theme set Hoshimori
 ```
 
-Already installed Hoshimori through Omarchy? Run `bash install.sh --engine-only` from the full source archive. The marketplace theme alone does not install Kasane. The installer leaves existing location settings intact.
+For just the palette and four still wallpapers, use `bash install.sh --static` in place of the first command, or download the [static archive](https://github.com/K-Yamada-2002/omarchy-hoshimori-theme/releases/latest/download/hoshimori-static.tar.gz). The static archive includes its own installation instructions.
+
+## Enable Dynamic Wallpaper
+
+Already using the marketplace theme or Kasane 1.0? Download the [full release](https://github.com/K-Yamada-2002/omarchy-hoshimori-theme/releases/latest/download/omarchy-hoshimori-theme.tar.gz), extract it and run this in the extracted folder. This leaves the installed theme intact.
+
+```bash
+bash install.sh --engine-only
+```
+
+In the **Kasane** menu, select a row with the arrow keys and press Enter to edit it. Choose **Apply settings** to save, or **Cancel** to leave the file untouched. Select Hoshimori if it is not already active. Run `kasane setup` to return to the menu.
+
+Kasane uses system Python 3.12+, Pillow 10.4+, Quickshell, systemd user services and Omarchy hooks. The menu uses `gum`. Without it, or with `--no-setup`, the installer keeps your settings or uses the offline Tokyo defaults. Tested on Omarchy 4.6.1.
 
 ## Set your sky
 
@@ -39,6 +44,7 @@ scene = "courtyard"
 weather = "seasonal"
 system_effects = true
 clock = true
+dynamic = true
 ```
 
 Kasane refreshes the wallpaper every two minutes while Hoshimori is selected. The video samples every five minutes and compresses each hour to one second. The figures change pose at specific times. The Sun and Moon are enlarged for visibility and the sky is compressed near the zenith.
@@ -62,15 +68,20 @@ python3 -B sky/kasane.py preview --config sky/location.toml --at 2026-12-24T21:4
 
 The status report gives azimuth clockwise from north, altitude above the horizon and the illuminated fraction of the Moon. Buildings and branches can hide a Moon that is above the horizon.
 
-## Controls
+## Kasane commands
 
-```bash
-systemctl --user start kasane.service
-systemctl --user stop kasane.timer
-systemctl --user start kasane.timer
-```
+| Command | Result |
+| --- | --- |
+| `kasane setup` | Edit location, scene, dynamic sky, clock, weather and system effects. |
+| `kasane status` | Show local Sun and Moon positions. |
+| `kasane preview` | Render offline and open the result in your image viewer. |
+| `kasane preview --at 2026-12-24T21:45+09:00 --output night.jpg` | Save a preview without changing your desktop. |
+| `kasane refresh` | Redraw the active dynamic wallpaper now. |
+| `kasane update --check` | Check the latest stable release on GitHub. |
+| `kasane update` | Verify the release archive against GitHub’s SHA-256 digest and upgrade only Kasane. |
+| `kasane uninstall` | Confirm removal of the engine, hooks, services and command. Keep the theme, settings and cached images. |
 
-Stopping the timer pauses automatic updates until the next theme selection or login. To keep the static theme permanently, remove only the two Kasane hooks at `~/.config/omarchy/hooks/{theme-set,post-boot}.d/50-kasane` and stop the timer. The engine lives in `~/.local/share/kasane`, its generated images in `~/.local/state/kasane` and its service and timer in `~/.config/systemd/user`.
+The command lives at `~/.local/bin/kasane`. To use the clock with a static background, turn **Dynamic sky** off in `kasane setup` and leave **Desktop clock** on. Apply changes to `dynamic` made directly in TOML by reselecting Hoshimori. Updates contact GitHub only when requested.
 
 ## Making Hoshimori
 

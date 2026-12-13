@@ -92,6 +92,8 @@ def main():
     sky = get_sky(when, config)
     settings = tomllib.loads(config.read_text())
     show_clock = transition.clock_setting(settings)
+    if args.action == "update" and not settings.get("dynamic", True):
+        return
     scene = args.scene or settings.get("scene", "courtyard")
     if args.weather and args.action != "preview":
         parser.error("--weather is only available with preview")

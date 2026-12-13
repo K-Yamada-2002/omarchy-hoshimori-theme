@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="243" height="40" viewBox="0 0 243 40">
+  <title>Enable Dynamic Wallpaper</title>
+  <rect x=".5" y=".5" width="242" height="39" rx="7" fill="#792239" stroke="#ed5c76"/>
+  <path d="M31 25a10 10 0 0 1-12-13 10 10 0 1 0 12 13ZM30 10v7m-3.5-3.5h7" fill="none" stroke="#ff987c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="44" y="25" fill="#fff1e6" font-family="Arial, sans-serif" font-weight="600" font-size="14">Enable Dynamic Wallpaper</text>
+</svg>

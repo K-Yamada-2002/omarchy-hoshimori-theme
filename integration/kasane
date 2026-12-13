@@ -1,0 +1,2 @@
+#!/bin/bash
+exec /usr/bin/python3 -B "$HOME/.local/share/kasane/sky/cli.py" "$@"

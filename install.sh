@@ -8,11 +8,15 @@ location="$HOME/.config/kasane/location.toml"
 units="$HOME/.config/systemd/user"
 source_dir=.
 [[ ! -f theme/colors.toml ]] || source_dir=theme
-mode=${1:---all}
-case "$mode" in
-  --all|--static|--engine-only) ;;
-  *) echo "Usage: ./install.sh [--static|--engine-only|--all]" >&2; exit 2 ;;
-esac
+mode=--all
+interactive=auto
+for arg in "$@"; do
+  case "$arg" in
+    --no-setup) interactive=no ;;
+    --static|--all|--engine-only) mode="$arg" ;;
+    *) echo "Usage: bash install.sh [--static|--engine-only|--all] [--no-setup]" >&2; exit 2 ;;
+  esac
+done
 command -v omarchy >/dev/null
 if [[ $mode == --engine-only ]]; then
   [[ -f "$theme/colors.toml" ]] || { echo 'Install Hoshimori first.' >&2; exit 1; }
@@ -27,6 +31,12 @@ if [[ $mode != --static ]]; then
   systemctl --user show-environment >/dev/null
   /usr/bin/python3 -B -c 'import sys; from PIL import ImageDraw; sys.exit(0 if sys.version_info >= (3,12) and hasattr(ImageDraw.ImageDraw,"circle") else "Python 3.12+ and Pillow 10.4+ required")'
   /usr/bin/python3 -B sky/kasane.py status >/dev/null
+  cli="$HOME/.local/bin/kasane"
+  if [[ -L $cli || ( -e $cli && ! -f "$app/.installed" ) ]] ||
+     { [[ -e $cli ]] && ! cmp -s "$cli" integration/kasane; }; then
+    echo "Existing command preserved: $cli" >&2
+    exit 1
+  fi
   if [[ ! -f "$app/.installed" ]]; then
     for entry in "$app" "$units"/kasane.{service,timer} "$units"/kasane-layer.service "$HOME"/.config/omarchy/hooks/{theme-set,post-boot}.d/50-kasane; do
       if [[ -e $entry || -L $entry ]]; then
@@ -34,6 +44,16 @@ if [[ $mode != --static ]]; then
         exit 1
       fi
     done
+  fi
+  if [[ $interactive == auto && -t 0 && -t 1 ]]; then
+    if command -v gum >/dev/null; then
+      /usr/bin/python3 -B sky/cli.py _configure
+    else
+      echo 'Install gum to use kasane setup. Continuing with file-based settings.'
+    fi
+  fi
+  if [[ -f "$app/.installed" ]]; then
+    systemctl --user stop kasane.timer kasane.service kasane-layer.service
   fi
 fi
 if [[ $mode != --engine-only ]]; then
@@ -56,8 +76,14 @@ if [[ ! -e "$location" ]]; then
   install -Dm600 sky/location.toml "$location"
 fi
 install -m644 integration/kasane.{timer,service} integration/kasane-layer.service "$units/"
+install -Dm755 integration/kasane "$cli"
 systemctl --user daemon-reload
 omarchy hook install theme-set integration/50-kasane
 omarchy hook install post-boot integration/50-kasane
+/usr/bin/python3 -B sky/cli.py _record
 bash integration/50-kasane
-echo "Kasane installed. Edit $location and run omarchy theme set Hoshimori."
+echo "Kasane installed. Run kasane setup to edit settings and omarchy theme set Hoshimori to activate."
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) echo "Use $cli or add $HOME/.local/bin to PATH." ;;
+esac

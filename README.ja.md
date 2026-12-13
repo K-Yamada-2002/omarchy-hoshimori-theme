@@ -1,11 +1,40 @@
 # Hoshimori ― 星守
 
+[![Install Theme](media/install.svg)](#テーマを導入する) [![Enable Dynamic Wallpaper](media/enable.svg)](#動的壁紙を追加する) [![Watch Timelapse](media/watch.svg)](https://github.com/K-Yamada-2002/omarchy-hoshimori-theme/releases/latest/download/hoshimori-24h.mp4)
+
 [English](README.md)
+
 動的壁紙エンジンは Kasane（重ね）です。
 
 星守宮で過ごす巫女型アンドロイドと黒猫の一日。空は観測地点と時刻に合わせて変わります。バーや端末は夜の濃紺、枠には鳥居の朱赤と石灯籠の深紅を使います。
 
 ![星守宮](preview.png)
+
+## テーマを導入する
+
+[Kasane 同梱版](https://github.com/K-Yamada-2002/omarchy-hoshimori-theme/releases/latest/download/omarchy-hoshimori-theme.tar.gz) を展開し、フォルダー内で `bash install.sh` を実行します。設定を保存したら `omarchy theme set Hoshimori` でテーマを選択します。静的テーマだけを使う場合は `bash install.sh --static` で導入できます。
+
+## 動的壁紙を追加する
+
+マーケットプレイス版や Kasane 1.0 を導入済みの場合は、[Kasane 同梱版](https://github.com/K-Yamada-2002/omarchy-hoshimori-theme/releases/latest/download/omarchy-hoshimori-theme.tar.gz) の展開先で次のコマンドを実行します。既存のテーマはそのまま残ります。
+
+```bash
+bash install.sh --engine-only
+```
+
+矢印キーで項目を選び、Enter で変更します。**Apply settings** で保存し、**Cancel** で変更を破棄します。`gum` がない場合や `--no-setup` を付けた場合は設定画面を省略し、既存値または東京の初期値を使います。
+
+| コマンド | 機能 |
+| --- | --- |
+| `kasane setup` | 地点、景色、空の自動更新、時計、天候、システム連動を設定 |
+| `kasane status` | 太陽と月の位置、月の輝面比を表示 |
+| `kasane preview` | オフラインで描画して画像ビューアーで開く |
+| `kasane refresh` | 使用中の動的壁紙を即時更新 |
+| `kasane update --check` | GitHub の最新版を確認 |
+| `kasane update` | GitHub が示す SHA-256 と照合し、Kasane だけを更新 |
+| `kasane uninstall` | 確認後にエンジン、コマンド、サービス、フックを削除。テーマ、設定、画像キャッシュは保持 |
+
+コマンドの場所は `~/.local/bin/kasane` です。静的背景で時計を使うには **Dynamic sky** だけオフにします。ファイルで `dynamic` を直接変更した場合はテーマを選び直してください。
 
 ## 境内版「星守宮」
 
@@ -32,6 +61,7 @@ scene = "courtyard"
 weather = "seasonal"
 system_effects = true
 clock = true
+dynamic = true
 ```
 
 - `clock = true` で各モニターのデスクトップ右下に時刻と日付を表示します。非表示は `clock = false` です。設定の変更は次の更新時（最長約2分）に反映されます。すぐ反映するには `systemctl --user start kasane.service` を実行します。時計は壁紙とは独立して毎分更新されます。

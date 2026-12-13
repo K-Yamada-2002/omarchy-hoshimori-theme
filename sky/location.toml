@@ -23,3 +23,6 @@ system_effects = true
 
 # Show the time and date in the lower-right corner of each desktop.
 clock = true
+
+# Turn off sky updates to keep a static wallpaper. The clock is independent.
+dynamic = true
