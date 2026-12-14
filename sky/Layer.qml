@@ -71,10 +71,12 @@ ShellRoot {
             id: cover
             required property var modelData
             screen: modelData
-            visible: root.covering
+            // Keep one surface per monitor. Remapping the clock at each end of
+            // the wallpaper fade also triggers Hyprland's layer animations.
+            visible: root.showClock || root.covering
             anchors { top: true; bottom: true; left: true; right: true }
             WlrLayershell.layer: WlrLayer.Bottom
-            WlrLayershell.namespace: "hoshimori-fade"
+            WlrLayershell.namespace: "hoshimori-clock"
             exclusionMode: ExclusionMode.Ignore
             color: "transparent"
             mask: Region {}
@@ -85,6 +87,7 @@ ShellRoot {
                 return t*t*(3-2*t)
             }
             component Plate: Image {
+                visible: root.covering
                 anchors.fill: parent
                 fillMode: Image.PreserveAspectCrop
                 cache: false
@@ -123,24 +126,6 @@ ShellRoot {
             font.pixelSize: 14
             font.letterSpacing: 1
             color: "#c2d7ada6"
-        }
-    }
-    Variants {
-        model: Quickshell.screens
-        PanelWindow {
-            required property var modelData
-            screen: modelData
-            visible: root.showClock && !root.covering
-            anchors { bottom: true; right: true }
-            margins { bottom: 54; right: 64 }
-            implicitWidth: 210
-            implicitHeight: 82
-            WlrLayershell.layer: WlrLayer.Bottom
-            WlrLayershell.namespace: "hoshimori-clock"
-            exclusionMode: ExclusionMode.Ignore
-            color: "transparent"
-            mask: Region {}
-            TimeLabel {}
         }
     }
 }

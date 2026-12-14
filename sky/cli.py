@@ -17,7 +17,7 @@ import kasane as sky
 import setup_ui
 import transition
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 REPO = "K-Yamada-2002/omarchy-hoshimori-theme"
 ASSET = "omarchy-hoshimori-theme.tar.gz"
 HOME = Path.home()
